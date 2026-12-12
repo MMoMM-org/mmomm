@@ -36,7 +36,8 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 
 if (!project) {
-  return Astro.redirect('/projects/', 404);
+  // Astro.redirect only accepts 3xx; browsers never followed Location on a 404 anyway.
+  return new Response(null, { status: 404 });
 }
 ---
 

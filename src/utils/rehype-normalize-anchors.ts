@@ -11,12 +11,14 @@ export function rehypeNormalizeAnchors() {
       if (node.tagName === 'a') {
         // Skip heading anchor links (created by rehypeAutolinkHeadings)
         // These have the 'anchor-link' class and shouldn't get wikilink styling
-        const className = node.properties?.className;
-        
+        // Typed as string[] by @types/hast, but upstream plugins may still set a
+        // plain string, so narrow from unknown.
+        const className: unknown = node.properties?.className;
+
         // Check for anchor-link class (array or string format)
         let hasAnchorLinkClass = false;
         if (Array.isArray(className)) {
-          hasAnchorLinkClass = className.some((c: any) => 
+          hasAnchorLinkClass = className.some((c: unknown) =>
             typeof c === 'string' && c.includes('anchor-link')
           );
         } else if (typeof className === 'string') {
@@ -36,7 +38,7 @@ export function rehypeNormalizeAnchors() {
         }
         
         // Get href from properties - could be string or array
-        const hrefValue = node.properties?.href;
+        const hrefValue: unknown = node.properties?.href;
         let href: string | null = null;
         
         if (typeof hrefValue === 'string') {
@@ -90,12 +92,11 @@ export function rehypeNormalizeAnchors() {
           // CRITICAL: ALWAYS add wikilink class
           // Preserve existing className if present (from remark), then add wikilink
           let existingClasses: string[] = [];
-          if (node.properties.className) {
-            if (Array.isArray(node.properties.className)) {
-              existingClasses = node.properties.className.filter((c): c is string => typeof c === 'string');
-            } else if (typeof node.properties.className === 'string') {
-              existingClasses = node.properties.className.split(/\s+/).filter(Boolean);
-            }
+          const currentClassName: unknown = node.properties.className;
+          if (Array.isArray(currentClassName)) {
+            existingClasses = currentClassName.filter((c): c is string => typeof c === 'string');
+          } else if (typeof currentClassName === 'string') {
+            existingClasses = currentClassName.split(/\s+/).filter(Boolean);
           }
           
           // Add wikilink if not already present
@@ -103,8 +104,8 @@ export function rehypeNormalizeAnchors() {
             existingClasses.push('wikilink');
           }
           
-          // Set as string (required for HTML)
-          node.properties.className = existingClasses.join(' ');
+          // hast's canonical form is an array; it serializes to class="a b"
+          node.properties.className = existingClasses;
         }
       }
     });
