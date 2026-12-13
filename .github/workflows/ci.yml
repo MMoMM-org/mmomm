@@ -1,0 +1,50 @@
+name: CI
+
+# Builds the site on every pull request to main, so a broken build shows up
+# before merge instead of in the deploy (#19). Same toolchain as deploy.yml;
+# keep the pinned actions of both files in step (Dependabot bumps both).
+#
+# Read-only token: no Pages or id-token rights on pull requests.
+#
+# pnpm 11 refuses packages younger than 24h (minimumReleaseAge). A pull
+# request that bumps to a fresh release fails "Install dependencies" until
+# the release is a day old; re-run the job then.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 11
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Astro site
+        run: pnpm build
+        env:
+          DEPLOYMENT_PLATFORM: github-pages
