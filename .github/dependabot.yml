@@ -15,6 +15,12 @@ updates:
     commit-message:
       prefix: chore
       include: scope
+    # Repo's own (not baseline): one PR for all action bumps — some only work
+    # together (upload-pages-artifact + deploy-pages).
+    groups:
+      actions:
+        patterns:
+          - "*"
   - package-ecosystem: npm
     directory: "/"
     schedule:
@@ -22,3 +28,22 @@ updates:
     commit-message:
       prefix: chore
       include: scope
+    # Repo's own (not baseline), see #20. A dependency goes to the first group
+    # it matches: Astro and its integrations move together, every other minor
+    # or patch shares one PR, other majors stay single PRs.
+    groups:
+      astro:
+        patterns:
+          - "astro"
+          - "@astrojs/*"
+      npm-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+    # pnpm 11 refuses releases younger than 24h in CI (minimumReleaseAge);
+    # waiting 2 days keeps version updates installable. Security updates
+    # ignore the cooldown.
+    cooldown:
+      default-days: 2
