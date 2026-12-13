@@ -50,7 +50,7 @@
     "fuse.js": "^7.5.0",
     "katex": "^0.19.1",
     "lucide": "^1.90.0",
-    "mermaid": "^11.17.2",
+    "mermaid": "^12.4.1",
     "rehype-autolink-headings": "^7.1.0",
     "rehype-katex": "^7.0.1",
     "rehype-slug": "^6.0.0",
