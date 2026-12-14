@@ -4,6 +4,9 @@ name: CI
 # before merge instead of in the deploy (#19). Same toolchain as deploy.yml;
 # keep the pinned actions of both files in step (Dependabot bumps both).
 #
+# `astro check` runs first and fails on any type error (0 since #35); hints
+# don't fail it. The job name stays "Build" — it is the required check.
+#
 # Read-only token: no Pages or id-token rights on pull requests.
 #
 # pnpm 11 refuses packages younger than 24h (minimumReleaseAge). A pull
@@ -43,6 +46,9 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Type check
+        run: pnpm exec astro check
 
       - name: Build Astro site
         run: pnpm build
