@@ -1,5 +1,5 @@
 # Tools — astro-mmomm
-<!-- CI, build pipeline, API clients, local dev setup. Updated: 2026-05-12 -->
+<!-- CI, build pipeline, API clients, local dev setup. Updated: 2026-12-14 -->
 
 ## Astro Modular Settings plugin — fork re-enabled with i18n-safe round-trip (2026-05-12)
 <!-- 2026-05-12 — fork shipped, plugin re-enabled, smoke test passed -->
@@ -102,3 +102,13 @@ When reconfiguring content types (rename, split, disable), BOTH files must be up
 7. Clean up the scratch dir: `rm -rf "$TMPDIR/fork-sync-..."`.
 
 Verifying after sync: `pnpm build` locally must still produce the same page count (no regressions from the round-trip). The local files weren't touched — only `.astro-modular-source` and any context docs were updated.
+
+## Toolchain + CI gotchas (Astro 7.5 / TS 6 / Dependabot wave)
+<!-- 2026-12-14 — learned while merging mmomm#17–#29 -->
+- **pnpm 11 `minimumReleaseAge` (24h) in CI**: `pnpm install --frozen-lockfile` fails on GitHub runners when the lockfile pins a release younger than a day. Not a broken PR — re-run the job the next day (Dependabot PRs for same-day releases hit this).
+- **Dependabot `groups` + `cooldown` are repo-owned**: `.github/dependabot.yml` comes from mmomm-baseline, but `content-dependabot.sh` keeps the repo's own `groups`/`cooldown` keys. Edit them here, not in the baseline. Groups: `actions` (all), `astro` (`astro`, `@astrojs/*`), `npm-minor-patch`; npm cooldown 2 days.
+- **Dependabot PRs touching the lockfile conflict after each merge** — comment `@dependabot rebase` instead of resolving by hand.
+- **Astro ≥7.5: no HTML comments inside JSX expression branches** (`{cond ? (<!-- x --> <div/>) : …}` fails to compile) — use `{/* x */}`. Same release: `Astro.redirect('/404')` for not-found → `return new Response(null, { status: 404 })`.
+- **TypeScript 6 deprecates `baseUrl`** (TS5101 stops `tsc`). Without `baseUrl`, every `paths` target needs a `./` prefix (TS5090). `tsconfig.json` is a theme file — keep it in sync with the fork (MMoMM-org/astro-modular-mmomm#7).
+- **Known type noise**: `tsc` reports 9 errors (8× missing `mdast` types TS2307 + 1 TS7006) and `astro check` 26 — pre-existing, build is unaffected. A regression = these counts grow.
+- **CI build check** (`.github/workflows/ci.yml`) runs `pnpm build` on every PR to `main`; not (yet) a required check.

@@ -5,7 +5,7 @@
 
 ## Files
 - [general.md](general.md) — conventions, style, naming [updated: 2026-05-12 (entry.id URL gotcha + wikilink path form)]
-- [tools.md](tools.md) — CI, build, local dev [updated: 2026-05-11]
+- [tools.md](tools.md) — CI, build, local dev [updated: 2026-12-14 (pnpm 24h CI gate, Dependabot groups, Astro 7.5 comments, TS6 paths)]
 - [domain.md](domain.md) — business rules, data models [updated: 2026-05-09]
 - [decisions.md](decisions.md) — architecture choices [updated: 2026-05-12 (Phase C)]
 - [context.md](context.md) — current focus [updated: 2026-05-12 (Phase C)]
