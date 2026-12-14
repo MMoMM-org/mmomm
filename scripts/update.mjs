@@ -59,12 +59,17 @@ if (existsSync(extPathsFile)) {
   USER_PATHS.push(...ext);
 }
 
-// Directories that should never be touched
+// Paths that should never be touched or copied into the site
 const SKIP_PATHS = [
   'node_modules',
   '.git',
   '.astro',
   '.netlify',
+  // Fork-only: each repo owns its CI (managed by mmomm-baseline), and the
+  // upstream create-astro-modular CLI + agent notes don't belong in a site.
+  '.github',
+  'cli',
+  'AGENTS.md',
 ];
 
 // ── Helpers ─────────────────────────────────────────────────────────────────
