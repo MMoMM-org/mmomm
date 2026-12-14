@@ -421,7 +421,7 @@ losslessly (ADR-005 Phase 3, shipped 2026-05-12).
 cd ../obsidian-astro-modular-settings-mmomm
 pnpm install --ignore-scripts    # --ignore-scripts: upstream preinstall references a missing scripts/npm-proxy.mjs
 pnpm build                       # tsc -noEmit -skipLibCheck && esbuild production
-cp main.js manifest.json styles.css ../astro-mmomm/src/content/.obsidian/plugins/astro-modular-settings/
+cp main.js manifest.json styles.css ../mmomm/src/content/.obsidian/plugins/astro-modular-settings/
 ```
 
 Then in Obsidian: reload (Cmd-R) or restart. Run `git diff src/config.ts`

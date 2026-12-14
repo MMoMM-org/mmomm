@@ -2,7 +2,7 @@
 <!-- Current sprint focus, active work, known blockers. Updated: 2026-05-12 -->
 <!-- This file is short-lived — prune entries older than 2 weeks via /memory-cleanup -->
 
-## Active branch: `feat/astro-modular` (58 commits ahead of `main`, pushed to origin MMoMM-org/mmomm)
+## Branch: `main` (Astro site live since 2026-05-19; `feat/astro-modular` merged and deleted 2026-12-14). Obsidian vault = `mmomm/src/content`.
 
 **Phase C — special-collection bilingual + `/now/` as regular page pair** (2026-05-12): special collection now requires `lang`; 5 fragments × 2 locales live at `src/content/special/{de,en}/{home,404,posts,projects,docs}.md`. `/now/` migrated out of special into regular bilingual pages collection (`src/content/pages/{de,en}/now.md`); both copies authored in EN per user request. `src/pages/now.astro` deleted, `[...slug].astro` simplified (no longer emits standalone special routes), nav config drops `urlByLocale` for Jetzt. Build: 62 pages (was 59). Smoke-tested DE blurb "Danke fürs Lesen" on `/`, EN blurb "Thanks for Reading" on `/en/`, switcher round-trips `/now/` ↔ `/en/now/`. Caveat: 404.astro stays default-locale-only because Astro emits a single static 404.html — EN 404 content exists in `src/content/special/en/404.md` for future per-locale 404 routes if Astro grows the capability.
 
@@ -119,7 +119,7 @@ These survived the ADR-005 reframe — they're orthogonal to the multi-locale mi
 
 ## Key references
 
-- **Branch**: `feat/astro-modular`. Branch off `main`, no direct main commits (hook-blocked).
+- **Branch**: feature branches off `main`, no direct main commits (hook-blocked).
 - **Fork**: <https://github.com/MMoMM-org/astro-modular-mmomm> master at `4064b30`. Clone-patch-push pattern documented in `tools.md`. Pull via `pnpm run update` (uses `.astro-modular-source` to track last SHA).
 - **USER_PATHS layering**: cross-project defaults in fork's `scripts/update.mjs`; site-specific paths in local `.astro-modular-user-paths` (root, gitignored).
 - **ADRs**: ADR-001 (fork), ADR-002 (i18n; Decision #3 revised), ADR-003 (per-locale nav strategy), ADR-004 (Vault CMS + content structure).

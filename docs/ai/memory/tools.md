@@ -17,7 +17,7 @@ The plugin is now **re-enabled** in this vault via the `MMoMM-org/astro-modular-
 cd ../obsidian-astro-modular-settings-mmomm
 pnpm install --ignore-scripts    # --ignore-scripts: upstream preinstall references a missing scripts/npm-proxy.mjs
 pnpm build                       # tsc -noEmit -skipLibCheck && esbuild production
-cp main.js manifest.json styles.css ../astro-mmomm/src/content/.obsidian/plugins/astro-modular-settings/
+cp main.js manifest.json styles.css ../mmomm/src/content/.obsidian/plugins/astro-modular-settings/
 ```
 Then reload Obsidian. Run `git diff src/config.ts` after any plugin-driven save as a sanity check.
 

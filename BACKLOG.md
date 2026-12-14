@@ -81,7 +81,7 @@ Recommendation: spend 10 minutes manually inspecting `obsidian-buttons` source a
 
 ### 10. Theme-fork drift on non-Header.astro files
 - The 2026-05-12 fork-sync passes brought 5 + 5 theme files to current site state, but other theme files may have accumulated unmirrored edits (any file under `src/components/`, `src/layouts/`, `src/utils/`, `src/pages/` that was touched during Phase 2b / Track A/B/C / UI strings work and never `cp`'d up to `astro-modular-mmomm`).
-- Detection: `cd ../astro-modular-mmomm && git diff --stat ../astro-mmomm/<theme-paths>` per pass.
+- Detection: `cd ../astro-modular-mmomm && git diff --stat ../mmomm/<theme-paths>` per pass.
 - Practical mitigation: run a "fork-sync audit" pass whenever shipping a new theme-level feature, to keep the drift bounded. See [`docs/ai/memory/tools.md`](docs/ai/memory/tools.md) "Fork-sync workflow".
 
 ### 11. Plugin fork `master` vs `feat/multi-locale-aware`
