@@ -2,7 +2,16 @@
  * Optimized Mermaid utility with lazy loading, caching, and performance improvements
  */
 
-import mermaid from "mermaid";
+type MermaidApi = typeof import("mermaid").default;
+
+// The mermaid library (~650 KB) is loaded on demand, only once a diagram is
+// rendered — pages without diagrams never download it.
+let mermaidPromise: Promise<MermaidApi> | null = null;
+
+function loadMermaid(): Promise<MermaidApi> {
+  mermaidPromise ??= import("mermaid").then((module) => module.default);
+  return mermaidPromise;
+}
 
 // Mermaid configuration
 const mermaidConfig = {
@@ -20,8 +29,9 @@ const diagramCache = new Map<string, { svg: string; theme: string }>();
 // Intersection Observer for lazy loading
 let intersectionObserver: IntersectionObserver | null = null;
 
-// Initialize Mermaid with current theme
-function initializeMermaid(): void {
+// Load Mermaid (once) and initialize it with the current theme
+async function initializeMermaid(): Promise<MermaidApi> {
+  const mermaid = await loadMermaid();
   const isDark = document.documentElement.classList.contains("dark");
   const theme = isDark ? "dark" : "default";
 
@@ -29,6 +39,7 @@ function initializeMermaid(): void {
     ...mermaidConfig,
     theme: theme,
   });
+  return mermaid;
 }
 
 // Create intersection observer for lazy loading
@@ -90,8 +101,8 @@ async function renderDiagram(diagram: HTMLElement): Promise<void> {
   }
 
   try {
-    // Initialize Mermaid with current theme
-    initializeMermaid();
+    // Load + initialize Mermaid with current theme
+    const mermaid = await initializeMermaid();
 
     const diagramId = `mermaid-${Date.now()}-${Math.random()
       .toString(36)
@@ -130,9 +141,7 @@ async function renderAllDiagrams(): Promise<void> {
     return;
   }
 
-  // Initialize Mermaid
-  initializeMermaid();
-
+  // Mermaid itself is loaded by renderDiagram() once a diagram becomes visible.
   // Set up intersection observer for lazy loading
   const observer = createIntersectionObserver();
 
