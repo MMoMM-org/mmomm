@@ -171,7 +171,7 @@ const paletteIcon = allSectionsDisabled ? 'search' : 'command';
                     )}
                     {/* Dropdown menu */}
                     <div class="nav-dropdown-menu absolute top-full left-0 mt-1 hidden bg-white dark:bg-primary-900 border border-primary-200 dark:border-primary-700 rounded-lg shadow-lg py-2 min-w-[200px] z-50">
-                      {page.children.map(child => (
+                      {page.children?.map(child => (
                         <a
                           href={child.url || '#'}
                           class="block px-4 py-2 text-sm text-primary-700 dark:text-primary-200 hover:text-highlight-600 dark:hover:text-highlight-400 transition-colors"
@@ -343,7 +343,7 @@ const paletteIcon = allSectionsDisabled ? 'search' : 'command';
                   </div>
                   {/* Children menu (collapsed by default) */}
                   <div class="mobile-nav-children hidden pl-4 pt-1">
-                    {page.children.map(child => (
+                    {page.children?.map(child => (
                       <a
                         href={child.url || '#'}
                         class="block px-3 py-2 text-sm text-primary-600 dark:text-primary-300 hover:text-highlight-600 dark:hover:text-highlight-400 hover:bg-primary-50 dark:hover:bg-primary-800 transition-colors font-medium rounded-md"
@@ -431,7 +431,7 @@ const paletteIcon = allSectionsDisabled ? 'search' : 'command';
     let hoverTimeout: ReturnType<typeof setTimeout> | null = null;
 
     dropdownContainers.forEach(container => {
-      const trigger = container.querySelector('a, button');
+      const trigger = container.querySelector<HTMLElement>('a, button');
       const dropdown = container.querySelector('.nav-dropdown-menu') as HTMLElement;
       
       if (!trigger || !dropdown) return;
@@ -446,7 +446,7 @@ const paletteIcon = allSectionsDisabled ? 'search' : 'command';
       };
 
       const hideDropdown = () => {
-        hoverTimeout = window.setTimeout(() => {
+        hoverTimeout = setTimeout(() => {
           dropdown.classList.add('hidden');
           trigger.setAttribute('aria-expanded', 'false');
         }, 150); // Small delay to prevent accidental closes

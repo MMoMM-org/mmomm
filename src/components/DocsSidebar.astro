@@ -115,6 +115,13 @@ const sidebarHeader = currentCategory && currentCategory !== 'General' ? current
     };
   }
 
+  // Declare global function for Swup compatibility
+  declare global {
+    interface Window {
+      initializeDocsSidebar?: () => void;
+    }
+  }
+
   // Global function to initialize docs sidebar
   function initializeDocsSidebar() {
     const sidebarContainer = document.querySelector('#docs-sidebar-desktop') as HTMLElement;
@@ -128,7 +135,7 @@ const sidebarHeader = currentCategory && currentCategory !== 'General' ? current
   }
 
   // Make functions globally available
-  (window as any).initializeDocsSidebar = initializeDocsSidebar;
+  window.initializeDocsSidebar = initializeDocsSidebar;
   (window as any).updateDocsSidebarHeight = updateDocsSidebarHeight;
 
   // Initialize on DOMContentLoaded

@@ -194,7 +194,7 @@ const pagination = {
         <div class="xl:hidden mt-12 space-y-6">
           <!-- Tags -->
           {siteConfig.postOptions.tags && allTags.length > 0 && (
-            <Tags tags={allTags} currentTag={selectedTag} />
+            <Tags tags={allTags} currentTag={selectedTag ?? undefined} />
           )}
         </div>
 
@@ -203,7 +203,7 @@ const pagination = {
           <div class="sticky top-24 space-y-3 max-h-[calc(100vh-12rem)] overflow-y-auto pb-6">
             <!-- Tags -->
             {siteConfig.postOptions.tags && allTags.length > 0 && (
-              <Tags tags={allTags} currentTag={selectedTag} />
+              <Tags tags={allTags} currentTag={selectedTag ?? undefined} />
             )}
           </div>
         </div>
