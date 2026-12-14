@@ -1,6 +1,6 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import { siteConfig } from '@/config';
 import { shouldShowPost, sortPostsByDate, extractTags } from '@/utils/markdown';
 import { LOCALES, DEFAULT_LOCALE, type Locale, getLocalisedPosts, lt, localePrefix } from '@/utils/i18n';
