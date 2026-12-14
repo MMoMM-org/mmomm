@@ -110,5 +110,5 @@ Verifying after sync: `pnpm build` locally must still produce the same page coun
 - **Dependabot PRs touching the lockfile conflict after each merge** — comment `@dependabot rebase` instead of resolving by hand.
 - **Astro ≥7.5: no HTML comments inside JSX expression branches** (`{cond ? (<!-- x --> <div/>) : …}` fails to compile) — use `{/* x */}`. Same release: `Astro.redirect('/404')` for not-found → `return new Response(null, { status: 404 })`.
 - **TypeScript 6 deprecates `baseUrl`** (TS5101 stops `tsc`). Without `baseUrl`, every `paths` target needs a `./` prefix (TS5090). `tsconfig.json` is a theme file — keep it in sync with the fork (MMoMM-org/astro-modular-mmomm#7).
-- **Known type noise**: `tsc` reports 9 errors (8× missing `mdast` types TS2307 + 1 TS7006) and `astro check` 26 — pre-existing, build is unaffected. A regression = these counts grow.
-- **CI build check** (`.github/workflows/ci.yml`) runs `pnpm build` on every PR to `main`; not (yet) a required check.
+- **Type errors: 0** (`astro check` and `tsc`, since 2026-12-14). CI enforces it — any new type error fails the PR. Remark plugins rely on `src/mdast-data.d.ts` (declares `Data.hProperties`, normally from the transitive `mdast-util-to-hast`).
+- **CI build check** (`.github/workflows/ci.yml`, job `Build`): `astro check` + `pnpm build` on every PR to `main`; required check via the mmomm-baseline override.
